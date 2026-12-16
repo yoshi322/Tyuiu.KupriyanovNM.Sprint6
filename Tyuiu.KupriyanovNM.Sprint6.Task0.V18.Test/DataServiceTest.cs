@@ -13,6 +13,6 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task0.V18.Test
             double wait = 1.056;
 
             Assert.AreEqual(wait, res);
-        }
+        } //321
     }
 }
