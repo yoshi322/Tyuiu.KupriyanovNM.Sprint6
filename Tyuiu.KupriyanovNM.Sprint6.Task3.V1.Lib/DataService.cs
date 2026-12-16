@@ -5,28 +5,23 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task3.V1.Lib
     {
         public int[,] Calculate(int[,] matrix)
         {
-            int rows = matrix.GetUpperBound(0) + 1;
-            int columns = matrix.Length / rows;
+            int rows = matrix.GetLength(0);
 
-            // Сортировка строк по первому столбцу (пузырьком)
-            for (int i = 0; i < rows; i++)
+            for (int i = 0; i < rows - 1; i++)
             {
-                for (int j = 0; j < rows - 1; j++)
+                for (int j = i + 1; j < rows; j++)
                 {
-                    if (matrix[j, 0] > matrix[j + 1, 0])
+                    if (matrix[i, 0] > matrix[j, 0])
                     {
-                        // Меняем местами ВСЮ СТРОКУ целиком
-                        for (int k = 0; k < columns; k++)
-                        {
-                            int temp = matrix[j, k];
-                            matrix[j, k] = matrix[j + 1, k];
-                            matrix[j + 1, k] = temp;
-                        }
+                        int temp = matrix[i, 0];
+                        matrix[i, 0] = matrix[j, 0];
+                        matrix[j, 0] = temp;
                     }
                 }
             }
 
             return matrix;
         }
+    }
     }
 }
