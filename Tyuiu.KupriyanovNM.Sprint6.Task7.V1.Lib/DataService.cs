@@ -6,8 +6,12 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task7.V1.Lib
         public int[,] GetMatrix(string path)
         {
             string fileData = File.ReadAllText(path);
-            fileData = fileData.Replace('\n', '\r');
-            string[] lines = fileData.Split(new char[] { '\r' }, StringSplitOptions.RemoveEmptyEntries);
+            fileData = fileData.Replace("\r\n", "\n");
+
+            string[] lines = fileData.Split(
+                new char[] { '\n' },
+                StringSplitOptions.RemoveEmptyEntries
+            );
 
             int rows = lines.Length;
             int columns = lines[0].Split(';').Length;
@@ -17,19 +21,19 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task7.V1.Lib
             for (int r = 0; r < rows; r++)
             {
                 string[] line_r = lines[r].Split(';');
+
                 for (int c = 0; c < columns; c++)
                 {
                     arrayValues[r, c] = Convert.ToInt32(line_r[c]);
                 }
             }
 
-            // Пятая строка (индекс 4): заменяем четные значения на 0
-            int targetRow = 4;
-            for (int c = 0; c < columns; c++)
+            // Во втором столбце отрицательные числа заменяем на 1
+            for (int r = 0; r < rows; r++)
             {
-                if (arrayValues[targetRow, c] % 2 == 0)
+                if (arrayValues[r, 1] < 0)
                 {
-                    arrayValues[targetRow, c] = 0;
+                    arrayValues[r, 1] = 1;
                 }
             }
 
