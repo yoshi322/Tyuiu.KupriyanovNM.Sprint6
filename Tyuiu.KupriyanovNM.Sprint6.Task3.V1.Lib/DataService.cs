@@ -23,5 +23,5 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task3.V1.Lib
             return matrix;
         }
     }
-    }
+
 }
