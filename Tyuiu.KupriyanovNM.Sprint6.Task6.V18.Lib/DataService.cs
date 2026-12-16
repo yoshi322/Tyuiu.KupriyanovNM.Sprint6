@@ -15,7 +15,7 @@ namespace Tyuiu.KupriyanovNM.Sprint6.Task6.V18.Lib
                     string[] words = line.Split(new char[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
                     foreach (string word in words)
                     {
-                        if (word.ToLower().Contains("n"))
+                        if (word.Contains("n"))
                         {
                             resStr = resStr + word + " ";
                         }
